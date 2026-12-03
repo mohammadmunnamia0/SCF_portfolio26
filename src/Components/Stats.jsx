@@ -10,21 +10,21 @@ const Stats = ({ section }) => {
   if (!stats.length) return null;
 
   return (
-    <section id="stats" aria-labelledby="stats-title" className="pb-16 pt-4 md:pb-24 md:pt-8">
+    <section id="stats" aria-labelledby="stats-title" className="pb-10 pt-4 sm:pb-16 md:pb-24 md:pt-8">
       <h2 id="stats-title" className="sr-only">
         {section.title || "At a glance"}
       </h2>
       <div className="container-site">
-        <Reveal as="dl" className="grid grid-cols-2 gap-y-10 lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none">
+        <Reveal as="dl" className="grid grid-cols-2 gap-y-7 sm:gap-y-10 lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none">
           {stats.map((stat, index) => (
             <div
               key={stat.id}
-              className={`flex flex-col gap-2 lg:py-2 ${index % 2 ? "pl-5 sm:pl-8" : "pr-5"} ${
+              className={`flex flex-col gap-1.5 sm:gap-2 lg:py-2 ${index % 2 ? "pl-5 sm:pl-8" : "pr-5"} ${
                 index > 0 ? "lg:border-l lg:border-line lg:pl-8" : "lg:pl-0"
               } lg:pr-6`}
             >
-              <dt className="order-2 text-[0.875rem] leading-snug text-body">{stat.label}</dt>
-              <dd className="order-1 text-[2rem] font-semibold leading-none tracking-[-0.03em] text-heading md:text-[2.5rem]">
+              <dt className="order-2 text-[0.8125rem] leading-snug text-body sm:text-[0.875rem]">{stat.label}</dt>
+              <dd className="order-1 text-[1.75rem] font-semibold leading-none tracking-[-0.03em] text-heading sm:text-[2rem] md:text-[2.5rem]">
                 {stat.value}
               </dd>
             </div>

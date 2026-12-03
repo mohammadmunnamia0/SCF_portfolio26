@@ -29,7 +29,7 @@ function detailsOf(course) {
 /** A provider logo on its white tile (logos are drawn for white backgrounds, in dark palettes too). */
 function ProviderLogo({ src, name, size = "sm" }) {
   return (
-    <span className={`logo-tile shrink-0 ${size === "lg" ? "h-24 w-[min(13rem,70%)] p-5" : "h-7 px-2"}`}>
+    <span className={`logo-tile shrink-0 ${size === "lg" ? "h-14 w-[85%] p-2.5 sm:h-24 sm:w-[min(13rem,70%)] sm:p-5" : "h-7 px-2"}`}>
       <img
         src={resolveAsset(src)}
         alt={name ? `${name} logo` : ""}
@@ -43,18 +43,19 @@ function ProviderLogo({ src, name, size = "sm" }) {
 
 /**
  * The course's picture in a fixed 4:3 frame, so every card lines up: the certificate or official course
- * image shown whole (it opens larger), else the provider's logo, else the course's icon.
+ * image shown whole (it opens larger), else the provider's logo, else the course's icon. On phones it's a
+ * thumbnail down the card's left side instead, so the cards stay short.
  */
 function CourseFrame({ course, onExpand }) {
   const Icon = getIcon(course.icon);
   return (
-    <div className="relative aspect-[4/3] overflow-hidden border-b border-line bg-surface">
+    <div className="relative m-3 mr-0 aspect-square w-[6.5rem] shrink-0 self-start overflow-hidden rounded-xl border border-line bg-surface sm:m-0 sm:aspect-[4/3] sm:w-auto sm:shrink sm:self-auto sm:rounded-none sm:border-0 sm:border-b">
       <div aria-hidden="true" className="dot-grid absolute inset-0 opacity-60" />
       {course.image ? (
         <button
           type="button"
           onClick={onExpand}
-          className="group/frame absolute inset-4 grid place-items-center rounded-md"
+          className="group/frame absolute inset-2 grid place-items-center rounded-md sm:inset-4"
         >
           <img
             src={resolveAsset(course.image)}
@@ -69,12 +70,12 @@ function CourseFrame({ course, onExpand }) {
           <span className="sr-only">View {course.title} larger</span>
         </button>
       ) : (
-        <div className="absolute inset-4 grid place-items-center">
+        <div className="absolute inset-2 grid place-items-center sm:inset-4">
           {course.logo ? (
             <ProviderLogo src={course.logo} name={course.issuer} size="lg" />
           ) : (
-            <span aria-hidden="true" className="grid h-16 w-16 place-items-center rounded-2xl border border-line bg-surface-raised text-heading">
-              <Icon className="h-7 w-7" />
+            <span aria-hidden="true" className="grid h-12 w-12 place-items-center rounded-xl border border-line bg-surface-raised text-heading sm:h-16 sm:w-16 sm:rounded-2xl">
+              <Icon className="h-6 w-6 sm:h-7 sm:w-7" />
             </span>
           )}
         </div>
@@ -86,23 +87,23 @@ function CourseFrame({ course, onExpand }) {
 function CourseCard({ course, onExpand }) {
   const details = detailsOf(course);
   return (
-    <article className="card flex h-full flex-col overflow-hidden">
+    <article className="card flex h-full flex-row overflow-hidden sm:flex-col">
       <CourseFrame course={course} onExpand={onExpand} />
-      <div className="flex flex-1 flex-col p-5">
+      <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="eyebrow text-[0.6875rem]">{groupLabel(groupOf(course))}</p>
           <StatusBadge status={course.status} />
         </div>
-        <h3 className="title-card mt-3">{course.title}</h3>
+        <h3 className="title-card mt-2 sm:mt-3">{course.title}</h3>
         {course.issuer && (
-          <div className="mt-3 flex min-w-0 items-center gap-2.5">
+          <div className="mt-2 flex sm:mt-3 min-w-0 items-center gap-2.5">
             {course.logo && course.image && <ProviderLogo src={course.logo} name={course.issuer} />}
             <p className="min-w-0 text-[0.875rem] font-medium leading-snug text-body">{course.issuer}</p>
           </div>
         )}
-        {details && <p className="mt-2 text-[0.8125rem] text-muted">{details}</p>}
+        {details && <p className="mt-1.5 text-[0.8125rem] text-muted sm:mt-2">{details}</p>}
         {course.url && (
-          <a href={course.url} target="_blank" rel="noopener noreferrer" className="link mt-auto self-start pt-4 text-[0.875rem] font-medium text-heading">
+          <a href={course.url} target="_blank" rel="noopener noreferrer" className="link mt-auto self-start pt-3 text-[0.875rem] sm:pt-4 font-medium text-heading">
             {course.urlLabel || "View certificate"}
             <LuArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
             <span className="sr-only">: {course.title} (opens in a new tab)</span>
@@ -174,7 +175,7 @@ const Courses = ({ section, index }) => {
       <div className="container-site">
         <SectionHeader section={section} index={index} id="courses-title" />
         {present.length > 1 && (
-          <Reveal className="mt-10">
+          <Reveal className="mt-7 sm:mt-10">
             <FilterTabs items={tabs} value={filter} onChange={setFilter} label="Filter courses by group" layoutId="courses-filter" />
           </Reveal>
         )}
@@ -182,7 +183,7 @@ const Courses = ({ section, index }) => {
         <AnimatePresence mode="wait" initial={false}>
           <motion.ul
             key={filter}
-            className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+            className="mt-6 grid gap-3 sm:mt-8 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

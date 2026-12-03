@@ -34,23 +34,23 @@ const ProjectsDetails = () => {
   const view = views.find((item) => item.key === requested) || views[0];
 
   return (
-    <section aria-labelledby="projects-title" className="container-site pb-24 pt-28 md:pb-32 md:pt-36">
+    <section aria-labelledby="projects-title" className="container-site pb-16 pt-24 sm:pb-24 sm:pt-28 md:pb-32 md:pt-36">
       <Reveal>
         <Link to="/#work" className="link text-[0.9375rem] font-medium text-body">
           <LuArrowLeft aria-hidden="true" className="h-4 w-4" />
           Back to the homepage
         </Link>
-        <p className="eyebrow mt-10">Portfolio</p>
+        <p className="eyebrow mt-7 sm:mt-10">Portfolio</p>
         <h1 id="projects-title" className="display mt-4 text-display-lg">
           All projects
         </h1>
-        <p className="mt-5 max-w-[42rem] text-lead text-body">
+        <p className="mt-3.5 max-w-[42rem] text-lead text-body sm:mt-5">
           Supply chain systems first, then quality assurance and development projects.
         </p>
       </Reveal>
 
       {views.length > 0 && (
-        <Reveal delay={0.1} className="mt-12 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <Reveal delay={0.1} className="mt-8 flex flex-col gap-4 sm:mt-12 lg:flex-row lg:items-center lg:justify-between">
           <FilterTabs
             items={views.map((item) => ({ key: item.key, label: item.label, count: item.items.length }))}
             value={view.key}
@@ -74,7 +74,7 @@ const ProjectsDetails = () => {
 
       {view?.intro && <p className="copy mt-6 max-w-[40rem]">{view.intro}</p>}
 
-      <div className="mt-10">
+      <div className="mt-7 sm:mt-10">
         {view?.key === "qa" ? (
           <SqaGrid projects={filterSqa(sqaProjects, sqaFilter)} all={sqaProjects} onOpen={sqaModal.openProject} />
         ) : (

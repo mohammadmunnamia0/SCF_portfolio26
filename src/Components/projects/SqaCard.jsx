@@ -125,7 +125,7 @@ export default function SqaCard({ project, index, total, onOpen }) {
   return (
     <article className="card flex h-full min-w-0 flex-col overflow-hidden">
       <SqaPreview project={project} className="border-b border-line" />
-      <div className="flex min-w-0 flex-1 flex-col p-5">
+      <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-5">
         <div className="flex items-center justify-between gap-3">
           <span className="meta tabular-nums text-muted">
             <span className="sr-only">Project </span>
@@ -133,12 +133,12 @@ export default function SqaCard({ project, index, total, onOpen }) {
           </span>
           <span className="tag">{project.type}</span>
         </div>
-        <h3 className="title-card mt-3">{project.title}</h3>
+        <h3 className="title-card mt-2.5 sm:mt-3">{project.title}</h3>
         {/* Three lines at most, so cards in a row stay level */}
         {text && <p className="copy-card mt-1 line-clamp-3">{text}</p>}
         <CardChips items={project.tools} label="Tools" />
 
-        <div className="mt-auto flex flex-wrap gap-2 pt-5">
+        <div className="mt-auto flex flex-wrap gap-2 pt-4 sm:pt-5">
           {onOpen && (
             <Button size="sm" variant="primary" onClick={() => onOpen(project)}>
               Details<span className="sr-only">: {project.title}</span>

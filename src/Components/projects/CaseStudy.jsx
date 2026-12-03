@@ -16,13 +16,13 @@ export default function CaseStudy({ project, index, reverse = false }) {
   const hasLinks = project.liveUrl || project.repoUrl || project.serverRepoUrl;
 
   return (
-    <Reveal as="article" className="grid items-start gap-8 lg:grid-cols-12 lg:gap-14" aria-labelledby={`case-${project.id}`}>
+    <Reveal as="article" className="grid items-start gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-14" aria-labelledby={`case-${project.id}`}>
       <div className={`lg:col-span-7 ${reverse ? "lg:order-2" : ""}`}>
         <div className="overflow-hidden rounded-2xl border border-line shadow-sm">
           <ProjectPreview project={project} />
         </div>
         {(project.technologies?.length > 0 || hasLinks) && (
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 sm:mt-5 sm:gap-y-4">
             {project.technologies?.length > 0 && (
               <ul aria-label="Technologies" className="flex flex-wrap gap-1.5">
                 {project.technologies.map((tech) => (
@@ -69,15 +69,15 @@ export default function CaseStudy({ project, index, reverse = false }) {
         <h3 id={`case-${project.id}`} className="display mt-3 text-display-md">
           {project.title}
         </h3>
-        {project.tagline && <p className="mt-1.5 text-[1.0625rem] font-medium text-heading">{project.tagline}</p>}
-        {summary && <p className="copy mt-4">{summary}</p>}
+        {project.tagline && <p className="mt-1.5 text-[1rem] font-medium text-heading sm:text-[1.0625rem]">{project.tagline}</p>}
+        {summary && <p className="copy mt-3 sm:mt-4">{summary}</p>}
 
         {highlights.length > 0 && (
-          <div className="mt-6">
+          <div className="mt-5 sm:mt-6">
             <h4 className="eyebrow text-[0.6875rem]">What I did</h4>
-            <ul className="mt-3 space-y-2">
+            <ul className="mt-2.5 space-y-1.5 sm:mt-3 sm:space-y-2">
               {highlights.map((item) => (
-                <li key={item} className="flex gap-3 text-[0.9375rem] leading-relaxed text-body">
+                <li key={item} className="flex gap-2.5 text-[0.875rem] leading-relaxed text-body sm:gap-3 sm:text-[0.9375rem]">
                   <LuCheck aria-hidden="true" className="mt-[0.3em] h-4 w-4 shrink-0 text-accent" />
                   {item}
                 </li>

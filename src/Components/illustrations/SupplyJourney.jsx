@@ -180,7 +180,7 @@ export default function SupplyJourney({ className = "" }) {
         </span>
       ))}
 
-      <p className="eyebrow absolute inset-x-0 top-full mt-8 flex justify-center text-[0.6875rem]">
+      <p className="eyebrow absolute inset-x-0 top-full mt-4 flex justify-center text-[0.6875rem] sm:mt-8">
         {/* Page-coloured, so the journey sketched behind the page never runs through the caption */}
         <span className="flex items-center gap-2 bg-canvas px-2">
           <span className="h-1.5 w-1.5 rounded-full bg-accent" />

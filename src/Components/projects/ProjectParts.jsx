@@ -75,7 +75,7 @@ export function CardChips({ items = [], label, max = 4 }) {
   const shown = items.slice(0, max);
   const more = items.length - shown.length;
   return (
-    <ul aria-label={label} className="mt-4 flex flex-wrap gap-1.5">
+    <ul aria-label={label} className="mt-3 flex flex-wrap gap-1.5 sm:mt-4">
       {shown.map((item) => (
         <li key={item} className="chip-line chip-sm">
           {item}
@@ -108,7 +108,7 @@ export function DevProjectCard({ project, index, total, onOpen }) {
         />
       </button>
 
-      <div className="flex min-w-0 flex-1 flex-col p-5">
+      <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-5">
         <div className="flex items-center justify-between gap-3">
           <p className="meta flex min-w-0 items-center gap-x-3 text-muted">
             <span className="shrink-0 tabular-nums">
@@ -119,10 +119,10 @@ export function DevProjectCard({ project, index, total, onOpen }) {
           </p>
           {CATEGORY_LABELS[project.category] && <span className="tag shrink-0">{CATEGORY_LABELS[project.category]}</span>}
         </div>
-        <h3 className="title-card mt-3">{project.title}</h3>
+        <h3 className="title-card mt-2.5 sm:mt-3">{project.title}</h3>
         {project.tagline && <p className="copy-card mt-1">{project.tagline}</p>}
         <CardChips items={project.technologies} label="Technologies" />
-        <div className="mt-auto flex flex-wrap gap-2 pt-5">
+        <div className="mt-auto flex flex-wrap gap-2 pt-4 sm:pt-5">
           <Button size="sm" variant="primary" onClick={() => onOpen(project)}>
             Details<span className="sr-only">: {project.title}</span>
           </Button>

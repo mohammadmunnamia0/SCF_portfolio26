@@ -18,11 +18,11 @@ export default function SectionHeader({ section, id, index, className = "", chil
         </p>
       )}
       {section.title && (
-        <h2 id={id} className="display mt-4 max-w-[22ch] text-balance text-display-lg">
+        <h2 id={id} className="display mt-3 max-w-[22ch] text-balance text-display-lg sm:mt-4">
           {section.title}
         </h2>
       )}
-      {section.subtitle && <p className="mt-5 max-w-[42rem] text-lead text-body">{section.subtitle}</p>}
+      {section.subtitle && <p className="mt-3.5 max-w-[42rem] text-lead text-body sm:mt-5">{section.subtitle}</p>}
       {children}
     </Reveal>
   );

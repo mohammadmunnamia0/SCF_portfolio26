@@ -17,7 +17,7 @@ function FaqItem({ item, open, onToggle }) {
           aria-expanded={open}
           aria-controls={`${id}-panel`}
           id={`${id}-button`}
-          className="flex w-full items-center justify-between gap-6 py-5 text-left text-[1.0625rem] font-semibold text-heading md:py-6"
+          className="flex w-full items-center justify-between gap-4 py-4 text-left text-[1rem] font-semibold leading-snug text-heading sm:gap-6 sm:py-5 sm:text-[1.0625rem] sm:leading-[inherit] md:py-6"
         >
           {item.question}
           <motion.span animate={{ rotate: open ? 45 : 0 }} transition={SPRING_UI} className="shrink-0">
@@ -37,7 +37,7 @@ function FaqItem({ item, open, onToggle }) {
             transition={{ duration: 0.4, ease: EASE_OUT }}
             className="overflow-hidden"
           >
-            <p className="copy max-w-2xl pb-7 pr-10">{item.answer}</p>
+            <p className="copy max-w-2xl pb-5 pr-6 sm:pb-7 sm:pr-10">{item.answer}</p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -53,7 +53,7 @@ const FAQ = ({ section, index }) => {
 
   return (
     <section id="faq" aria-labelledby="faq-title" className="section-y">
-      <div className="container-site grid items-start gap-12 lg:grid-cols-12 lg:gap-10">
+      <div className="container-site grid items-start gap-8 sm:gap-12 lg:grid-cols-12 lg:gap-10">
         <SectionHeader section={section} index={index} id="faq-title" className="lg:sticky lg:top-28 lg:col-span-5" />
         <Reveal className="border-t border-line lg:col-span-7">
           {faqs.map((item) => (

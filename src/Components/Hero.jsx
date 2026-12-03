@@ -53,7 +53,8 @@ function PortraitLabel({ status, title, note, extra, accent = false, className =
  */
 function HeroVisual({ profile, current, studying }) {
   return (
-    <div className="relative mx-auto mb-12 aspect-[5/6] w-full max-w-[25rem] lg:max-w-[28rem]">
+    // On phones it's also sized to the screen's height, so it fits on the first screen under the headline.
+    <div className="relative mx-auto mb-9 aspect-[5/6] w-full max-w-[min(18.5rem,max(15rem,calc((100svh_-_18.5rem)*5/6)))] sm:mb-12 sm:max-w-[25rem] lg:max-w-[28rem]">
       <SupplyJourney />
       <div className="absolute inset-x-[14%] bottom-[10%] top-[6.7%] overflow-hidden rounded-[1.75rem] bg-photo">
         <div aria-hidden="true" className="dot-grid absolute inset-0 opacity-60" />
@@ -104,33 +105,35 @@ const Hero = () => {
 
   return (
     <section id="home" aria-labelledby="hero-title" className="relative min-h-[100svh] overflow-hidden">
-      <div className="container-site relative grid items-center gap-14 pb-16 pt-28 md:pb-20 md:pt-36 lg:grid-cols-12 lg:gap-10 lg:pt-40">
-        <div className="lg:col-span-7">
+      {/* On phones the text column dissolves into the grid (`contents`), so the portrait can sit right under
+          the headline, on the first screen, with the introduction and actions after it. */}
+      <div className="container-site relative grid items-center gap-0 pb-12 pt-24 sm:gap-14 sm:pb-16 sm:pt-28 md:pb-20 md:pt-36 lg:grid-cols-12 lg:gap-10 lg:pt-40">
+        <div className="contents sm:block lg:col-span-7">
           {profile.availableForWork && profile.availability && (
             <motion.p
               {...appear(0)}
-              className="inline-flex items-center gap-2.5 rounded-full border border-line bg-surface-raised px-3.5 py-1.5 text-[0.8125rem] font-medium text-heading"
+              className="inline-flex items-center gap-2 rounded-full border border-line bg-surface-raised px-3 py-1 text-[0.75rem] font-medium text-heading max-sm:justify-self-start sm:gap-2.5 sm:px-3.5 sm:py-1.5 sm:text-[0.8125rem]"
             >
               <span aria-hidden="true" className="h-2 w-2 rounded-full bg-accent" />
               {profile.availability}
             </motion.p>
           )}
           {profile.role && (
-            <motion.p {...appear(0.05)} className="eyebrow mt-8">
+            <motion.p {...appear(0.05)} className="eyebrow mt-4 sm:mt-8">
               {profile.role}
             </motion.p>
           )}
-          <motion.h1 {...appear(0.1)} id="hero-title" className="display mt-4 max-w-[16ch] text-display-hero">
+          <motion.h1 {...appear(0.1)} id="hero-title" className="display mt-3 max-w-[16ch] text-display-hero sm:mt-4">
             <span className="sr-only">{profile.name} — </span>
             {headline}
           </motion.h1>
           {profile.heroIntro && (
-            <motion.p {...appear(0.2)} className="mt-6 max-w-[38rem] text-lead text-body">
+            <motion.p {...appear(0.2)} className="order-2 mt-3 max-w-[38rem] text-lead text-body sm:order-none sm:mt-6">
               {profile.heroIntro}
             </motion.p>
           )}
 
-          <motion.div {...appear(0.3)} className="mt-9 flex flex-wrap items-center gap-3">
+          <motion.div {...appear(0.3)} className="order-2 mt-6 flex flex-wrap items-center gap-2.5 sm:order-none sm:mt-9 sm:gap-3">
             <Button href="#work" variant="primary" icon={LuArrowRight}>
               Explore my projects
             </Button>
@@ -146,7 +149,7 @@ const Hero = () => {
           </motion.div>
         </div>
 
-        <motion.div {...appear(0.15)} className="lg:col-span-5">
+        <motion.div {...appear(0.15)} className="order-1 mt-6 sm:order-none sm:mt-0 lg:col-span-5">
           <HeroVisual profile={profile} current={current} studying={studying} />
         </motion.div>
       </div>

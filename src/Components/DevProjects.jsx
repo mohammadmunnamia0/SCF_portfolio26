@@ -7,7 +7,7 @@ import Reveal from "./ui/Reveal";
  */
 export function DevGrid({ projects, all = projects, onOpen }) {
   return (
-    <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
       {projects.map((project, index) => (
         <Reveal as="li" key={project.id} delay={Math.min(index, 5) * 0.04} className="min-w-0">
           <DevProjectCard project={project} index={all.indexOf(project)} total={all.length} onOpen={onOpen} />

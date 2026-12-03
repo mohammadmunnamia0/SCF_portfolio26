@@ -13,9 +13,9 @@ import SectionHeader from "./ui/SectionHeader";
 function FocusRoute({ items }) {
   if (!items?.length) return null;
   return (
-    <Reveal className="mt-16 md:mt-20">
+    <Reveal className="mt-12 sm:mt-16 md:mt-20">
       <h3 className="eyebrow">Supply chain focus</h3>
-      <ol className="relative mt-6 grid gap-y-5 lg:grid-flow-col lg:auto-cols-fr lg:gap-x-4">
+      <ol className="relative mt-5 grid gap-y-4 sm:mt-6 sm:gap-y-5 lg:grid-flow-col lg:auto-cols-fr lg:gap-x-4">
         {/* The route: down the left on small screens, across on large ones */}
         <span aria-hidden="true" className="absolute bottom-5 left-[1.375rem] top-5 border-l border-dashed border-line-strong lg:hidden" />
         <span
@@ -50,15 +50,15 @@ const About = ({ section, index }) => {
   return (
     <section id="about" aria-labelledby="about-title" className="section-y">
       <div className="container-site">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-10">
+        <div className="grid gap-7 sm:gap-10 lg:grid-cols-12 lg:gap-10">
           <SectionHeader section={section} index={index} id="about-title" className="lg:col-span-5" />
           <div className="lg:col-span-7 lg:pt-1">
             {paragraphs(profile.about).map((text, paragraph) => (
-              <Reveal as="p" key={text.slice(0, 32)} delay={0.04 * paragraph} className={`copy max-w-[42rem] ${paragraph ? "mt-5" : ""}`}>
+              <Reveal as="p" key={text.slice(0, 32)} delay={0.04 * paragraph} className={`copy max-w-[42rem] ${paragraph ? "mt-4 sm:mt-5" : ""}`}>
                 {text}
               </Reveal>
             ))}
-            <Reveal delay={0.1} className="mt-9 flex flex-wrap items-center gap-3">
+            <Reveal delay={0.1} className="mt-7 flex flex-wrap items-center gap-2.5 sm:mt-9 sm:gap-3">
               <Button href="#contact" variant="primary" leadingIcon={NodesIcon}>
                 {profile.ctaButtonLabel || "Get in touch"}
               </Button>
@@ -74,7 +74,7 @@ const About = ({ section, index }) => {
         <FocusRoute items={profile.focusAreas} />
 
         {(profile.devBackground?.length > 0 || profile.languages?.length > 0) && (
-          <Reveal className="mt-16 grid gap-10 md:mt-20 md:grid-cols-12 md:gap-8">
+          <Reveal className="mt-12 grid gap-8 sm:mt-16 sm:gap-10 md:mt-20 md:grid-cols-12 md:gap-8">
             {profile.devBackground?.length > 0 && (
               <div className="md:col-span-8">
                 <h3 className="eyebrow">Technical edge</h3>

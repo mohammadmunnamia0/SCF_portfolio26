@@ -34,7 +34,7 @@ const Projects = ({ sections, index }) => {
         <SectionHeader section={work || qa || FALLBACK_HEADING} index={index} id="projects-title" />
 
         {caseStudies.length > 0 && (
-          <div className="mt-14 space-y-20 md:mt-20 md:space-y-28">
+          <div className="mt-9 space-y-14 sm:mt-14 sm:space-y-20 md:mt-20 md:space-y-28">
             {caseStudies.map((project, position) => (
               <CaseStudy key={project.id} project={project} index={position} reverse={position % 2 === 1} />
             ))}
@@ -42,7 +42,7 @@ const Projects = ({ sections, index }) => {
         )}
 
         {more && (
-          <div className="mt-16 flex justify-center md:mt-20">
+          <div className="mt-12 flex justify-center sm:mt-16 md:mt-20">
             <Button to={`/projects?view=${more}`} variant="outline" icon={LuArrowRight}>
               {work?.ctaLabel || "View more projects"}
             </Button>

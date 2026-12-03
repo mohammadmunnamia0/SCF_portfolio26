@@ -46,7 +46,7 @@ const Footer = () => {
   return (
     <footer className="pt-6 md:pt-10">
       <div className="container-site">
-        <Reveal className="relative overflow-hidden rounded-3xl bg-button px-6 py-14 text-button-text sm:px-10 md:px-14 md:py-20">
+        <Reveal className="relative overflow-hidden rounded-3xl bg-button px-6 py-10 text-button-text sm:px-10 sm:py-14 md:px-14 md:py-20">
           <div
             aria-hidden="true"
             className="absolute inset-0 opacity-[0.14]"
@@ -60,7 +60,7 @@ const Footer = () => {
             {profile.ctaTitle && (
               <p className="display mt-4 max-w-[16ch] text-display-xl text-button-text">{profile.ctaTitle}</p>
             )}
-            <div className="mt-10 flex flex-wrap gap-3">
+            <div className="mt-7 flex flex-wrap gap-2.5 sm:mt-10 sm:gap-3">
               {onHome ? (
                 <Button href="#contact" leadingIcon={NodesIcon} className="border-button-text bg-button-text text-button hover:border-button-text hover:bg-button-text/90">
                   {profile.ctaButtonLabel || "Get in touch"}
@@ -87,7 +87,7 @@ const Footer = () => {
       </div>
 
       {/* Extra room at the bottom on phones keeps the last line clear of the floating back-to-top button */}
-      <div className="container-site mt-12 md:mt-16">
+      <div className="container-site mt-10 sm:mt-12 md:mt-16">
         <div className="grid gap-6 pb-10 max-md:pb-24 lg:grid-cols-[1fr_auto_1fr] lg:items-center">
           <p className="text-[0.875rem] text-muted">
             © {year} {profile.name}

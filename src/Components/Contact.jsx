@@ -96,20 +96,20 @@ const Contact = ({ section, index }) => {
 
   return (
     <section id="contact" aria-labelledby="contact-title" className="section-y">
-      <div className="container-site grid items-start gap-14 lg:grid-cols-12 lg:gap-10">
+      <div className="container-site grid items-start gap-10 sm:gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
           <SectionHeader section={section} index={index} id="contact-title" />
-          <Reveal as="dl" delay={0.08} className="mt-10 border-t border-line">
+          <Reveal as="dl" delay={0.08} className="mt-7 border-t border-line sm:mt-10">
             {contactRows.map(({ label, value, href }) => {
               const Icon = CONTACT_ICONS[label];
               return (
-                <div key={label} className="flex items-center gap-4 border-b border-line py-4">
-                  <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-line bg-surface-raised text-heading">
+                <div key={label} className="flex items-center gap-3.5 border-b border-line py-3 sm:gap-4 sm:py-4">
+                  <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line bg-surface-raised text-heading sm:h-10 sm:w-10">
                     <Icon className="h-4 w-4" />
                   </span>
                   <div className="min-w-0">
                     <dt className="eyebrow text-[0.6875rem]">{label}</dt>
-                    <dd className="text-[1rem] font-medium text-heading">
+                    <dd className="text-[0.9375rem] font-medium text-heading sm:text-[1rem]">
                       {href ? (
                         <a href={href} className="link break-all">
                           {value}
@@ -124,7 +124,7 @@ const Contact = ({ section, index }) => {
             })}
           </Reveal>
           {(socials.length > 0 || profile.resumeUrl) && (
-            <Reveal as="ul" delay={0.12} className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Reveal as="ul" delay={0.12} className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 sm:mt-7">
               {profile.resumeUrl && (
                 <li>
                   <a href={profile.resumeUrl} className="link text-[0.9375rem] font-medium text-heading" {...cvLinkProps(profile.resumeUrl)}>
@@ -147,8 +147,8 @@ const Contact = ({ section, index }) => {
         </div>
 
         <Reveal delay={0.08} className="lg:col-span-7 lg:pl-6 xl:pl-12">
-          <form onSubmit={handleSubmit} noValidate className="card relative p-6 sm:p-8 md:p-10">
-            <div className="grid gap-6 sm:grid-cols-2">
+          <form onSubmit={handleSubmit} noValidate className="card relative p-5 sm:p-8 md:p-10">
+            <div className="grid gap-5 sm:grid-cols-2 sm:gap-6">
               <Field id="contact-name" label="Your name" error={errors.name}>
                 <input
                   id="contact-name"
@@ -177,7 +177,7 @@ const Contact = ({ section, index }) => {
                 />
               </Field>
             </div>
-            <div className="mt-6">
+            <div className="mt-5 sm:mt-6">
               <Field id="contact-message" label="Message" error={errors.message}>
                 <textarea
                   id="contact-message"
@@ -198,7 +198,7 @@ const Contact = ({ section, index }) => {
               <input id="contact-website" name="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={update} />
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-5">
+            <div className="mt-6 flex flex-wrap items-center gap-5 sm:mt-8">
               <Button type="submit" variant="primary" leadingIcon={NodesIcon} disabled={status.state === "sending"}>
                 {status.state === "sending" ? "Sending…" : section.ctaLabel || "Send message"}
               </Button>

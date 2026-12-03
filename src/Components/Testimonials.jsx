@@ -14,13 +14,13 @@ const initials = (name = "") =>
 function TestimonialCard({ item }) {
   const rating = Math.max(0, Math.min(5, Math.round(Number(item.rating) || 0)));
   return (
-    <figure className="card flex h-full w-[300px] flex-col p-7 md:w-[420px] md:p-9">
+    <figure className="card flex h-full w-[280px] flex-col p-5 sm:w-[300px] sm:p-7 md:w-[420px] md:p-9">
       <blockquote className="copy flex-1 text-heading">“{item.quote}”</blockquote>
-      <figcaption className="mt-8 flex items-center gap-4">
+      <figcaption className="mt-5 flex items-center gap-3 sm:mt-8 sm:gap-4">
         {item.avatar ? (
-          <img src={resolveAsset(item.avatar)} alt="" loading="lazy" className="h-12 w-12 rounded-full bg-photo object-cover" />
+          <img src={resolveAsset(item.avatar)} alt="" loading="lazy" className="h-10 w-10 rounded-full bg-photo object-cover sm:h-12 sm:w-12" />
         ) : (
-          <span aria-hidden="true" className="grid h-12 w-12 place-items-center rounded-full bg-canvas text-sm text-heading">
+          <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-full bg-canvas text-sm text-heading sm:h-12 sm:w-12">
             {initials(item.name)}
           </span>
         )}
@@ -44,7 +44,7 @@ const Testimonials = ({ section, index }) => {
       <div className="container-site">
         <SectionHeader section={section} index={index} id="testimonials-title" />
       </div>
-      <div className="mt-14 md:mt-20">
+      <div className="mt-9 sm:mt-14 md:mt-20">
         <Marquee
           label={section.title}
           items={testimonials}

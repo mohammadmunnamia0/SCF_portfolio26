@@ -10,7 +10,7 @@ function Job({ job, last }) {
   const facts = [job.employmentType, job.location].filter(Boolean).join(" · ");
 
   return (
-    <Reveal as="li" className="relative grid gap-x-8 pb-12 pl-10 last:pb-0 md:grid-cols-[11rem_1fr] md:pl-0 lg:grid-cols-[13rem_1fr]">
+    <Reveal as="li" className="relative grid gap-x-8 pb-9 pl-8 last:pb-0 sm:pb-12 sm:pl-10 md:grid-cols-[11rem_1fr] md:pl-0 lg:grid-cols-[13rem_1fr]">
       {/* The line and this role's stop: down the left edge on phones, between the columns from tablets up */}
       {!last && (
         <span aria-hidden="true" className="absolute bottom-0 left-[0.4375rem] top-3 w-px bg-line md:left-[calc(11rem+1rem)] lg:left-[calc(13rem+1rem)]" />
@@ -27,12 +27,12 @@ function Job({ job, last }) {
         {facts && <p className="mt-1 text-[0.875rem] text-muted">{facts}</p>}
       </div>
 
-      <div className="mt-3 min-w-0 md:mt-0 md:pl-6">
+      <div className="mt-2 min-w-0 sm:mt-3 md:mt-0 md:pl-6">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <h3 className="title-item">{job.role}</h3>
           {current && <span className="tag border-accent/40 text-accent">Current</span>}
         </div>
-        <p className="mt-1 text-[1rem] font-medium text-body">
+        <p className="mt-1 text-[0.9375rem] font-medium text-body sm:text-[1rem]">
           {job.companyUrl ? (
             <a href={job.companyUrl} target="_blank" rel="noopener noreferrer" className="link !inline text-heading">
               {job.company}
@@ -44,7 +44,7 @@ function Job({ job, last }) {
           )}
         </p>
         {job.tags?.length > 0 && (
-          <ul aria-label="Focus" className="mt-4 flex flex-wrap gap-1.5">
+          <ul aria-label="Focus" className="mt-3 flex sm:mt-4 flex-wrap gap-1.5">
             {job.tags.map((tag) => (
               <li key={tag} className="chip chip-sm">
                 {tag}
@@ -52,9 +52,9 @@ function Job({ job, last }) {
             ))}
           </ul>
         )}
-        {job.description && <p className="copy mt-4 max-w-3xl">{job.description}</p>}
+        {job.description && <p className="copy mt-3 max-w-3xl sm:mt-4">{job.description}</p>}
         {highlights.length > 0 && (
-          <ul className="copy mt-4 max-w-3xl space-y-2">
+          <ul className="copy mt-3 max-w-3xl space-y-1.5 sm:mt-4 sm:space-y-2">
             {highlights.map((item) => (
               <li key={item} className="flex gap-3">
                 <span aria-hidden="true" className={`mt-[0.75em] h-px w-3 shrink-0 ${current ? "bg-accent" : "bg-line-strong"}`} />
@@ -79,7 +79,7 @@ const Experience = ({ section, index }) => {
     <section id="experience" aria-labelledby="experience-title" className="section-y">
       <div className="container-site">
         <SectionHeader section={section} index={index} id="experience-title" />
-        <ol className="mt-14 md:mt-16">
+        <ol className="mt-9 sm:mt-14 md:mt-16">
           {jobs.map((job, position) => (
             <Job key={job.id} job={job} last={position === jobs.length - 1} />
           ))}
